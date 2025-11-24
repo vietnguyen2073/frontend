@@ -1,0 +1,29 @@
+<header class="navbar">
+  <div class="container">
+    
+    <a routerLink="/" class="logo">
+      <i class="bi bi-shop-window"></i> Shoppp
+    </a>
+
+    <nav class="nav-links">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+        Trang chủ
+      </a>
+      
+      <a routerLink="/report" routerLinkActive="active">
+        Thống kê
+      </a>
+    </nav>
+
+    <div class="cart-wrapper" routerLink="/cart">
+      <div class="cart-icon">
+        <i class="bi bi-bag-fill"></i>
+        
+        <!-- <span class="badge" *ngIf="cartService.getCart().length > 0">
+          {{ cartService.getCart().length }}
+        </span> -->
+      </div>
+    </div>
+
+  </div>
+</header>

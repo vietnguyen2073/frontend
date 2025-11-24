@@ -1,0 +1,79 @@
+<div class="cart-container">
+  <div class="cart-header">
+    <h2>Giỏ hàng của bạn</h2>
+    <p>{{ cartItems.length }} sản phẩm</p>
+  </div>
+
+  <div class="empty-cart" *ngIf="cartItems.length === 0">
+    <div class="empty-icon">
+      <i class="bi bi-cart-x"></i>
+    </div>
+    <h3>Chưa có sản phẩm nào!</h3>
+    <p>Hãy dạo một vòng cửa hàng để chọn đồ nhé.</p>
+    <button routerLink="/" class="btn-continue">QUAY LẠI MUA SẮM</button>
+  </div>
+
+  <div class="cart-layout" *ngIf="cartItems.length > 0">
+    
+    <div class="items-list">
+      <div class="cart-item" *ngFor="let item of cartItems; let i = index">
+        
+        <div class="item-image">
+          <img [src]="item.product.images" [alt]="item.product.title">
+        </div>
+
+        <div class="item-details">
+          <h4>{{ item.product.title }}</h4>
+          <p class="variant">Phân loại: <span>{{ item.color }}</span></p>
+          <p class="unit-price">{{ item.product.price | currency:'USD' }}</p>
+        </div>
+
+        <div class="item-actions">
+          <div class="qty-control">
+            <button (click)="decreaseQty(i)">-</button>
+            <input type="text" [value]="item.quantity" readonly>
+            <button (click)="increaseQty(i)">+</button>
+          </div>
+          
+          <div class="sub-total">
+            {{ item.totalPrice | currency:'USD' }}
+          </div>
+          
+          <button class="btn-delete" (click)="removeItem(i)" title="Xóa">
+            <i class="bi bi-trash"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="order-summary">
+      <h3>Cộng giỏ hàng</h3>
+      
+      <div class="summary-row">
+        <span>Tạm tính:</span>
+        <span>{{ totalAmount | currency:'USD' }}</span>
+      </div>
+      
+      <div class="summary-row">
+        <span>Giảm giá:</span>
+        <span>$0.00</span>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="summary-row total">
+        <span>Tổng tiền:</span>
+        <span class="total-price">{{ totalAmount | currency:'USD' }}</span>
+      </div>
+
+      <button class="btn-checkout" (click)="checkout()">
+        XÁC NHẬN MUA HÀNG
+      </button>
+
+      <a routerLink="/" class="back-link">
+        <i class="bi bi-arrow-left"></i> Tiếp tục xem hàng
+      </a>
+    </div>
+
+  </div>
+</div>

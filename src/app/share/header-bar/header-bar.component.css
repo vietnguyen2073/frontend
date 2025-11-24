@@ -1,0 +1,108 @@
+/* Thanh Bar nền trắng, bóng đổ nhẹ */
+.navbar {
+  background-color: #fff;
+  box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+  position: sticky;
+  top: 0;
+  z-index: 1000; /* Luôn nổi lên trên cùng */
+  padding: 0 20px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Logo Style */
+.logo {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #6b30ba;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: 0.3s;
+}
+
+.logo:hover {
+  transform: scale(1.05);
+}
+
+/* Menu Links */
+.nav-links {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #666;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 8px 0;
+  position: relative;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #6b30ba;
+}
+
+/* Hiệu ứng gạch chân khi Active */
+.nav-links a.active {
+  color: #6b30ba;
+}
+.nav-links a.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background-color: #6b30ba;
+  border-radius: 2px;
+}
+
+/* Cart Icon Wrapper */
+.cart-wrapper {
+  cursor: pointer;
+  padding: 8px;
+}
+
+.cart-icon {
+  position: relative;
+  font-size: 1.5rem;
+  color: #333;
+  transition: 0.3s;
+}
+
+.cart-icon:hover {
+  color: #6b30ba;
+  transform: scale(1.1);
+}
+
+/* Badge số lượng màu đỏ */
+.badge {
+  position: absolute;
+  top: -5px;
+  right: -8px;
+  background-color: #ff4d4f;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: bold;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fff;
+}

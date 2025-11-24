@@ -1,0 +1,255 @@
+/* Container chung */
+.cart-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 30px 20px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.cart-header {
+  margin-bottom: 30px;
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 10px;
+}
+
+.cart-header h2 {
+  color: #333;
+  margin: 0;
+  font-weight: 800;
+}
+
+/* --- EMPTY STATE --- */
+.empty-cart {
+  text-align: center;
+  padding: 60px 0;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.empty-icon {
+  font-size: 80px;
+  color: #e0e0e0;
+  margin-bottom: 20px;
+}
+
+.btn-continue {
+  background: #6b30ba;
+  color: white;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 50px;
+  font-weight: 600;
+  margin-top: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-continue:hover {
+  background: #521a99;
+  transform: translateY(-2px);
+}
+
+/* --- LAYOUT CHÍNH --- */
+.cart-layout {
+  display: flex;
+  gap: 30px;
+}
+
+/* Bên trái: List Items */
+.items-list {
+  flex: 2;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  border: 1px solid #f9f9f9;
+}
+
+.item-image img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #eee;
+}
+
+.item-details {
+  flex: 1;
+  padding: 0 20px;
+}
+
+.item-details h4 {
+  margin: 0 0 5px 0;
+  color: #333;
+  font-size: 1.1rem;
+}
+
+.variant {
+  font-size: 0.9rem;
+  color: #777;
+  margin: 0 0 5px 0;
+}
+
+.unit-price {
+  color: #6b30ba;
+  font-weight: 600;
+}
+
+.item-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Nút tăng giảm số lượng */
+.qty-control {
+  display: flex;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.qty-control button {
+  width: 32px;
+  height: 32px;
+  background: #f5f5f5;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.qty-control button:hover {
+  background: #e0e0e0;
+}
+
+.qty-control input {
+  width: 40px;
+  text-align: center;
+  border: none;
+  border-left: 1px solid #ddd;
+  border-right: 1px solid #ddd;
+  outline: none;
+}
+
+.sub-total {
+  font-weight: bold;
+  font-size: 1.1rem;
+  color: #333;
+  width: 80px;
+  text-align: right;
+}
+
+.btn-delete {
+  background: none;
+  border: none;
+  color: #ff4d4f;
+  font-size: 1.2rem;
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.btn-delete:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+/* Bên phải: Summary */
+.order-summary {
+  flex: 1;
+  background: #fcfcfc;
+  padding: 25px;
+  border-radius: 16px;
+  border: 1px solid #eee;
+  height: fit-content;
+  position: sticky;
+  top: 20px;
+}
+
+.order-summary h3 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  color: #555;
+  font-size: 0.95rem;
+}
+
+.divider {
+  height: 1px;
+  background: #e0e0e0;
+  margin: 15px 0;
+}
+
+.summary-row.total {
+  font-weight: 800;
+  font-size: 1.3rem;
+  color: #333;
+  margin-bottom: 25px;
+}
+
+.total-price {
+  color: #6b30ba;
+}
+
+.btn-checkout {
+  width: 100%;
+  padding: 15px;
+  background: #6b30ba;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 4px 15px rgba(107, 48, 186, 0.3);
+}
+
+.btn-checkout:hover {
+  background: #521a99;
+  box-shadow: 0 6px 20px rgba(107, 48, 186, 0.4);
+}
+
+.back-link {
+  display: block;
+  text-align: center;
+  margin-top: 20px;
+  color: #777;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.back-link:hover {
+  color: #6b30ba;
+  text-decoration: underline;
+}
+
+/* Responsive cho Mobile */
+@media (max-width: 768px) {
+  .cart-layout {
+    flex-direction: column;
+  }
+  
+  .cart-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .item-actions {
+    width: 100%;
+    justify-content: space-between;
+    margin-top: 15px;
+  }
+}

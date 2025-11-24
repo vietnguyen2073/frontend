@@ -1,0 +1,26 @@
+<div class="product-card">
+  <div class="product-image">
+    <img [src]="product.images || 'https://placehold.co/300'" [alt]="product.title">
+  </div>
+
+  <div class="card-body">
+    <h3 class="product-title">{{ product.title }}</h3>
+    <p class="product-price">{{ product.price }} $</p>
+    
+    <div class="desc-wrapper">
+      <p class="product-desc" [class.expanded]="isExpanded">
+        {{ product.description }}
+      </p>
+      
+      <button class="btn-see-more" (click)="toggleDesc()">
+        {{ isExpanded ? 'Thu gọn' : 'Xem thêm' }}
+      </button>
+    </div>
+  </div>
+
+  <div class="card-actions">
+    <button class="btn-add-cart" (click)="onAddToCart()">
+      <i class="bi bi-cart-plus"></i> Thêm vào giỏ
+    </button>
+  </div>
+</div>

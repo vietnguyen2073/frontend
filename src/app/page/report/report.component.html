@@ -1,0 +1,92 @@
+<div class="container">
+  <h2 class="page-title">Báo cáo thống kê</h2>
+
+  <div class="filter-bar">
+    <div class="group">
+      <label>Từ ngày:</label>
+      <input type="date" [(ngModel)]="fromDate">
+    </div>
+    <div class="group">
+      <label>Đến trước ngày:</label>
+      <input type="date" [(ngModel)]="toDate">
+    </div>
+    <div class="group">
+      <label>Xem theo:</label>
+      <select [(ngModel)]="groupBy">
+        <option value="day">Ngày</option>
+        <option value="month">Tháng</option>
+      </select>
+    </div>
+    <button class="btn-filter" (click)="loadData()">
+      <i class="bi bi-funnel"></i> Lọc dữ liệu
+    </button>
+  </div>
+
+  <div class="overview-card">
+    <h3>Tổng doanh thu</h3>
+    <p class="big-number">{{ totalRevenueAllTime | currency:'USD' }}</p>
+  </div>
+
+  <div class="dashboard-grid">
+    
+    <div class="card full-width">
+      <h3>📉 Chi tiết doanh thu theo thời gian</h3>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Thời gian</th>
+            <th>Số đơn hàng</th>
+            <th>Doanh thu</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of revenueData">
+            <td>{{ item.dateLabel }}</td>
+            <td>{{ item.totalOrders }}</td>
+            <td class="highlight">{{ item.totalRevenue | currency:'USD' }}</td>
+          </tr>
+          <tr *ngIf="revenueData.length === 0">
+            <td colspan="3" class="text-center">Không có dữ liệu</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>🔥 Top bán chạy</h3>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Sản phẩm</th>
+            <th>Số lượng</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let p of topSellingData">
+            <td>{{ p.productName }}</td>
+            <td class="highlight">{{ p.totalQuantitySold }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>💰 Top doanh thu</h3>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Sản phẩm</th>
+            <th>Tổng tiền</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let p of topRevenueData">
+            <td>{{ p.productName }}</td>
+            <td class="highlight">{{ p.totalRevenue | currency:'USD' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>

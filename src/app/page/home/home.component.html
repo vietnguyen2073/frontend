@@ -1,0 +1,60 @@
+<div class="container">
+  <div class="page-header">
+    <h2 class="title">Sản phẩm nổi bật</h2>
+    <button class="btn-cart" [routerLink]="['/cart']">
+  <i class="bi bi-bag-fill"></i> 
+  Giỏ hàng: {{ cart.length }}
+</button>
+  </div>
+
+  <div class="product-grid">
+    <app-product-card 
+      *ngFor="let p of products" 
+      [product]="p" 
+      (addToCartClick)="openAddToCartModal($event)">
+    </app-product-card>
+  </div>
+</div>
+
+<div class="modal-overlay" *ngIf="showModal" (click)="closeModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    
+    <div class="modal-header">
+      <h3>Chọn phân loại</h3>
+      <button class="btn-close" (click)="closeModal()"><i class="bi bi-x-lg"></i></button>
+    </div>
+
+    <div class="modal-body" *ngIf="selectedProduct">
+      <div class="modal-product-info">
+        <img [src]="selectedProduct.images" alt="">
+        <div>
+          <h4>{{ selectedProduct.title }}</h4>
+          <p class="price">{{ selectedProduct.price | currency:'USD' }}</p>
+        </div>
+      </div>
+
+      <div class="option-group">
+        <label>Màu sắc:</label>
+        <div class="color-options">
+          <button [class.active]="selectedColor === 'Trắng'" (click)="selectedColor = 'Trắng'">Trắng</button>
+          <button [class.active]="selectedColor === 'Đen'" (click)="selectedColor = 'Đen'">Đen</button>
+          <button [class.active]="selectedColor === 'Xám'" (click)="selectedColor = 'Xám'">Xám</button>
+        </div>
+      </div>
+
+      <div class="option-group">
+        <label>Số lượng:</label>
+        <div class="quantity-control">
+          <button (click)="updateQuantity(-1)">-</button>
+          <input type="number" [(ngModel)]="quantity" readonly>
+          <button (click)="updateQuantity(1)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-cancel" (click)="closeModal()">Hủy</button>
+      <button class="btn-confirm" (click)="confirmAddToCart()">Xác nhận</button>
+    </div>
+  </div>
+</div>
